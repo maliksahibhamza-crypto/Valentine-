@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Surprise</title>
+    <style>
+        body { margin: 0; font-family: 'Arial', sans-serif; background: #ffeef2; text-align: center; overflow: hidden; }
+        .screen { display: none; height: 100vh; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+        .active { display: flex; }
+        
+        /* Buttons */
+        .btn { padding: 15px 30px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 1.2rem; margin: 10px; transition: 0.2s; }
+        .yes-btn { background: #ff4d6d; color: white; }
+        .no-btn { background: #888; color: white; position: relative; }
+
+        /* Grid */
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .envelope { background: #ff4d6d; color: white; padding: 30px; border-radius: 15px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        
+        /* Prank Screen */
+        #angryScreen { background: white; color: red; }
+        #angryScreen img { width: 250px; border-radius: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="screen1" class="screen active">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJpbmZqbmx6bmx6bmx6bmx6bmx6bmx6bmx6bmx6bmx6bmx6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmvbmFtZT1naWY.gif" width="200">
+        <h1>Hey! I made something for you... <br> Do you wanna see?</h1>
+        <div>
+            <button class="btn yes-btn" onclick="startLoading()">YES</button>
+            <button class="btn no-btn" id="noBtn" onmouseover="moveNo()" onclick="showAngry()">NO</button>
+        </div>
+    </div>
+
+    <div id="angryScreen" class="screen">
+        <img src="https://i.ibb.co/CByGz9C/angry-cat-knife.png" alt="Angry Prank">
+        <h1>HOW DARE YOU!!! 😡</h1>
+        <p>You said NO?! Try again!</p>
+        <button class="btn yes-btn" onclick="backToStart()">Try Again</button>
+    </div>
+
+    <div id="loading" class="screen">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbmZ4cGFqZ3J6b2Rxb3BqZ3J6b2Rxb3BqZ3J6b2Rxb3BqJmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZAmvbmFtZT1naWY.gif" width="150">
+        <h2>Loading Love...</h2>
+    </div>
+
+    <div id="gridScreen" class="screen">
+        <h1>6 Days of Love ❤️</h1>
+        <div class="grid">
+            <div class="envelope" onclick="alert('Rose Day: You are my rose! 🌹')">Letter 1</div>
+            <div class="envelope" onclick="alert('Propose Day: Will you be mine? 💍')">Letter 2</div>
+            <div class="envelope" onclick="alert('Chocolate Day: Sweet like you! 🍫')">Letter 3</div>
+            <div class="envelope" onclick="alert('Teddy Day: Hugs for you! 🧸')">Letter 4</div>
+            <div class="envelope" onclick="alert('Promise Day: I stay forever. 🤝')">Letter 5</div>
+            <div class="envelope" onclick="alert('Valentine Day: You are my world! ❤️')">Letter 6</div>
+        </div>
+    </div>
+
+    <script>
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        }
+
+        function showAngry() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('angryScreen').classList.add('active');
+        }
+
+        function backToStart() {
+            location.reload(); // Reset everything
+        }
+
+        function startLoading() {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('loading').classList.add('active');
+            setTimeout(() => {
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('gridScreen').classList.add('active');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
